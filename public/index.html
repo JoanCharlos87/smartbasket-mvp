@@ -20,8 +20,8 @@
 <body>
     <div id="chat-container">
         <div id="header">🛒 SmartBasket 3B</div>
-        <div id="messages" id="messages">
-            <div class="msg bot">¡Hola! Escribe un mensaje para probar el bot.</div>
+        <div id="messages">
+            <div class="msg bot">Hola! Escribe un mensaje para probar el flujo de compra.</div>
         </div>
         <div id="input-area">
             <input type="text" id="userInput" placeholder="Escribe un mensaje..." onkeypress="if(event.key === 'Enter') sendMessage()">
@@ -39,24 +39,36 @@
             input.value = '';
 
             try {
-                // Envía el mensaje a tu propio servidor en Render
                 const response = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ mensaje: text })
                 });
                 const data = await response.json();
-                addMessage(data.respuesta, 'bot');
+                addMessage(data.respuesta, 'bot', data.imagen);
             } catch (error) {
-                addMessage('Error de conexión con el servidor.', 'bot');
+                addMessage('Error de conexion con el servidor.', 'bot');
             }
         }
 
-        function addMessage(text, sender) {
+        function addMessage(text, sender, imageUrl = null) {
             const messagesDiv = document.getElementById('messages');
             const msgDiv = document.createElement('div');
             msgDiv.className = `msg ${sender}`;
-            msgDiv.textContent = text;
+            
+            msgDiv.innerHTML = text.replace(/\n/g, '<br>');
+
+            if (imageUrl) {
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.style.width = '100%';
+                img.style.maxWidth = '150px';
+                img.style.marginTop = '10px';
+                img.style.borderRadius = '5px';
+                img.style.display = 'block';
+                msgDiv.appendChild(img);
+            }
+
             messagesDiv.appendChild(msgDiv);
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         }

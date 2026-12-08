@@ -5,8 +5,8 @@ require('dotenv').config();
 const app = express();
 app.use(express.json());
 
-const VERIFY_TOKEN = process.env.VERIFY_TOKEN;
-const WHATSAPP_TOKEN = process.env.WHATSAPP_TOKEN;
+const VERIFY_TOKEN = process.env.WEBHOOK_VERIFY_TOKEN;
+const WHATSAPP_TOKEN = process.env.GRAPH_API_TOKEN;
 const PORT = process.env.PORT || 3000;
 
 app.get('/webhook', (req, res) => {
